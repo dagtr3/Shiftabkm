@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;border:0;background:var(--card);border-radius:
 #cal{touch-action:pan-y}.c.pay::before{content:"₺";position:absolute;left:3px;top:1px;font-size:9px;color:var(--ok);opacity:.85}.payc{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin-bottom:12px}
 .payc b{color:var(--ok);font-size:16px}.payc span{color:var(--mut);font-size:13px}
 .c.pay{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
-.c.pay::before{left:2px;top:2px;font-size:10px;font-weight:700;background:var(--ok);color:#fff;border-radius:4px;padding:0 3px;line-height:14px;opacity:1}</style></head><body>
+.c.pay::before{left:2px;top:2px;font-size:10px;font-weight:700;background:var(--ok);color:#fff;border-radius:4px;padding:0 3px;line-height:14px;opacity:1}.ghd{font-size:12px;color:var(--mut);margin:10px 0 4px 4px}</style></head><body>
 <h1>Vardiya ve tatil</h1>
 <div class="payc" id="pay"></div>
 <div class="pick" id="grp"></div>
@@ -47,6 +47,8 @@ const S={A1:"GGAANNIIGGAANNIIIGAANNIIGGAANIII",A2:"GGAANNIIIGAANNIIGGAANIIIGGAAN
 B1:"AANNIIGGAANNIIIGAANNIIGGAANIIIGG",B2:"AANNIIIGAANNIIGGAANIIIGGAANNIIGG",B3:"AANIIIGGAANNIIGGAANNIIIGAANNIIGG",B4:"AANNIIGGAANIIIGGAANNIIGGAANNIIIG",
 C1:"NNIIGGAANNIIIGAANNIIGGAANIIIGGAA",C2:"NNIIGGAANIIIGGAANNIIGGAANNIIIGAA",C3:"NNIIIGAANNIIGGAANIIIGGAANNIIGGAA",C4:"NIIIGGAANNIIGGAANNIIIGAANNIIGGAA",
 D1:"IIGGAANNIIGGAANNIIIGAANNIIGGAANI",D2:"IIGGAANNIIIGAANNIIGGAANIIIGGAANN",D3:"IIIGAANNIIGGAANIIIGGAANNIIGGAANN",D4:"IIGGAANIIIGGAANNIIGGAANNIIIGAANN"};
+const N={Ak1:"IIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANN",Ak2:"IIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANN",Ak3:"IIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANN",Ak4:"IIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANI",Ak5:"IIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANN",Ak6:"IIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANN",Bk1:"IGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNII",Bk2:"GGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNII",Bk3:"GGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNII",Bk4:"GGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIII",Bk5:"GGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNII",Bk6:"GGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNII",Ck1:"AANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIG",Ck2:"AANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGG",Ck3:"AANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGG",Ck4:"AANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGG",Ck5:"AANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGG",Ck6:"AANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGG",Dk1:"NNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAA",Dk2:"NNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAANNIIGGAA",Dk3:"NNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAANNIIGGAA",Dk4:"NNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAANIIIGGAA",Dk5:"NIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAANNIIGGAA",Dk6:"NNIIGGAANIIIGGAANNIIGGAANNIIGGAANNIIIGAANNIIGGAA"};
+const SW=Date.UTC(2027,0,1);
 const LAB={G:"07-15",A:"15-23",N:"23-07"},AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const H=[["01-01","Yılbaşı"],["03-19","Ramazan Bayramı arifesi (yarım gün)"],["03-20","Ramazan Bayramı 1. gün"],["03-21","Ramazan Bayramı 2. gün"],["03-22","Ramazan Bayramı 3. gün"],["04-23","23 Nisan"],["05-01","1 Mayıs"],["05-19","19 Mayıs"],["05-26","Kurban Bayramı arifesi (yarım gün)"],["05-27","Kurban Bayramı 1. gün"],["05-28","Kurban Bayramı 2. gün"],["05-29","Kurban Bayramı 3. gün"],["05-30","Kurban Bayramı 4. gün"],["07-15","15 Temmuz"],["08-30","Zafer Bayramı"],["10-28","Cumhuriyet arifesi (yarım gün)"],["10-29","Cumhuriyet Bayramı"]];
 const H26=[["01-01","Yılbaşı"],["03-19","Ramazan Bayramı arifesi (yarım gün)"],["03-20","Ramazan Bayramı 1. gün"],["03-21","Ramazan Bayramı 2. gün"],["03-22","Ramazan Bayramı 3. gün"],["04-23","23 Nisan"],["05-01","1 Mayıs"],["05-19","19 Mayıs"],["05-26","Kurban Bayramı arifesi (yarım gün)"],["05-27","Kurban Bayramı 1. gün"],["05-28","Kurban Bayramı 2. gün"],["05-29","Kurban Bayramı 3. gün"],["05-30","Kurban Bayramı 4. gün"],["07-15","15 Temmuz"],["08-30","Zafer Bayramı"],["10-28","Cumhuriyet arifesi (yarım gün)"],["10-29","Cumhuriyet Bayramı"]];
@@ -54,12 +56,12 @@ const H27=[["01-01","Yılbaşı"],["03-08","Ramazan Bayramı arifesi (yarım gü
 const FX=[["01-01","Yılbaşı"],["04-23","23 Nisan"],["05-01","1 Mayıs"],["05-19","19 Mayıs"],["07-15","15 Temmuz"],["08-30","Zafer Bayramı"],["10-28","Cumhuriyet arifesi (yarım gün)"],["10-29","Cumhuriyet Bayramı"]];
 const HY={2026:H26,2027:H27,2028:FX,2029:FX,2030:FX,2031:FX,2032:FX};
 const pad=n=>String(n).padStart(2,"0"),key=(m,d)=>pad(m)+"-"+pad(d);
-const shift=(g,y,m,d)=>S[g][(((Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,0,1))/864e5)+21)%32)+32)%32];
+const shift=(g,y,m,d)=>Date.UTC(y,m-1,d)>=SW?(st.h&&N[st.h]?N[st.h][(Math.round((Date.UTC(y,m-1,d)-SW)/864e5)+4)%48]:"I"):S[g][(((Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,0,1))/864e5)+21)%32)+32)%32];
 const now=new Date();let yr=HY[now.getFullYear()]?now.getFullYear():2026,mo=now.getFullYear()==yr?now.getMonth():0;
-let go=false,pend=null,yo=false,st={g:"D2",w:{}};
-try{const x=JSON.parse(localStorage.getItem("vardiya26")||"null");if(x&&S[x.g])st=x}catch(e){}
+let go=false,pend=null,yo=false,st={g:"D2",h:null,w:{}};
+try{const x=JSON.parse(localStorage.getItem("vardiya26")||"null");if(x&&S[x.g]){st=x;if(!st.h||!N[st.h])st.h=null}}catch(e){}
 const save=()=>{try{localStorage.setItem("vardiya26",JSON.stringify(st))}catch(e){}};
-const wid=k=>(yr==2026?"":yr+"|")+st.g+"|"+k,wk=k=>st.w[wid(k)],HM=()=>Object.fromEntries(HY[yr]);
+const wid=k=>(yr==2026?"":yr+"|")+(yr>=2027?st.h:st.g)+"|"+k,wk=k=>st.w[wid(k)],HM=()=>Object.fromEntries(HY[yr]);
 function render(){
   if(pend&&+pend.slice(0,2)!=mo+1)pend=null;
   const nw=new Date(),p0=new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()),GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
@@ -67,11 +69,14 @@ function render(){
   const dl=Math.round((pd-p0)/864e5);
   document.getElementById("pay").innerHTML=dl==0?"<b>₺ Bugün maaş günü</b>":`<b>₺ Maaşa ${dl} gün</b><span>${pd.getDate()} ${AY[pd.getMonth()]} ${GN[pd.getDay()]}</span>`;
   const sl=(id,t)=>`<div class="sl" data-sl="${id}"><div class="knob">›</div><span>${t}</span></div>`,cls='<button class="cls" data-cl="1">Kapat</button>';
-  document.getElementById("grp").innerHTML=go?`<div class="ylist">${Object.keys(S).map(g=>`<button class="${g==st.g?"on":""}" data-g="${g}">${g}</button>`).join("")}</div>`+cls:sl("g",`Ekip ${st.g} · değiştirmek için kaydır`);
+  const nw_=yr>=2027,HL=h=>h[0]+h.slice(2);
+  const oldList=`<div class="ylist">${Object.keys(S).map(g=>`<button class="${g==st.g?"on":""}" data-g="${g}">${g}</button>`).join("")}</div>`;
+  const newList=["A","B","C","D"].map(t=>[["k",6]].map(([k,c])=>`<div class="ghd">${t} ekibi</div><div class="ylist">${Array.from({length:c},(_,i)=>{const id=t+k+(i+1);return `<button class="${id==st.h?"on":""}" data-h="${id}">${t}${i+1}</button>`}).join("")}</div>`).join("")).join("");
+  document.getElementById("grp").innerHTML=go?`<div class="ghd">2027 ve sonrası · ekibini seç</div>`+newList+`<div class="ghd">2026 · eski çizelge ekibi</div>`+oldList+cls:sl("g",`2027+: ${st.h?HL(st.h):"seç"} · 2026: ${st.g} · değiştirmek için kaydır`);
   document.getElementById("yr").innerHTML=yo?`<div class="ylist">${Object.keys(HY).map(y=>`<button class="${y==yr?"on":""}" data-y="${y}">${y}</button>`).join("")}</div>`+cls:sl("y",`${yr} · yılı değiştirmek için kaydır`);
   document.getElementById("mt").textContent=AY[mo]+" "+yr;
   
-  document.getElementById("note").textContent=yr>=2028?yr+" vardiyaları 2026 döngüsünün devamıdır. Dini bayramlar henüz eklenmedi, sabit milli tatiller var.":yr==2027?"2027 vardiyaları 2026 döngüsünün devamıdır. Kurum yeni tablo verirse güncellenir.":"Kırmızı çerçeve resmi tatil. Tatile denk gelen vardiya gününe dokununca “çalıştım” işaretlenir. ₺ her ayın 5’i maaş günü.";
+  document.getElementById("note").textContent=yr>=2028?yr+" vardiyaları 2027 programındaki 48 günlük döngünün devamıdır. Dini bayramlar henüz eklenmedi, sabit milli tatiller var.":yr==2027?"2027 programı: 48 günlük döngü. Ekibini yukarıdan seç. Ekibini yukarıdan seç.":"Kırmızı çerçeve resmi tatil. Tatile denk gelen vardiya gününe dokununca “çalıştım” işaretlenir. ₺ her ayın 5’i maaş günü.";
   const hm=HM(),first=(new Date(yr,mo,1).getDay()+6)%7,n=new Date(yr,mo+1,0).getDate();
   let h="PSÇPCCP".split("").map(x=>`<div class="dow">${x}</div>`).join("")+'<div class="c pad"></div>'.repeat(first);
   for(let d=1;d<=n;d++){const k=key(mo+1,d),s=shift(st.g,yr,mo+1,d);
@@ -84,8 +89,8 @@ function render(){
   document.getElementById("sm").textContent=`Tatilde çalıştım: ${w} / ${tot}`;
 }
 function toggle(k){const [m,d]=k.split("-").map(Number);if(shift(st.g,yr,m,d)=="I"||!HM()[k])return;const id=wid(k);st.w[id]?delete st.w[id]:st.w[id]=1;save();render()}
-document.addEventListener("click",e=>{if(skip){skip=false;return}if(Date.now()-swAt<400)return;const b=e.target.closest("[data-cl],[data-g],[data-y],[data-ok],[data-no],[data-k]");if(!b)return;const D=b.dataset;
-  if(D.go){if(go){go=false;render()}}else if(D.g){st.g=D.g;go=false;pend=null;save();render()}else if(D.ok){const k=pend;pend=null;toggle(k)}else if(D.no){pend=null;render()}else if(D.cl){go=false;yo=false;render()}else if(D.y){yo=false;yr=+D.y;mo=now.getFullYear()==yr?now.getMonth():0;render()}else if(b.classList.contains("c")){const [m,d]=D.k.split("-").map(Number);if(HM()[D.k]&&shift(st.g,yr,m,d)!="I"){pend=D.k;render()}}else toggle(D.k)});
+document.addEventListener("click",e=>{if(skip){skip=false;return}if(Date.now()-swAt<400)return;const b=e.target.closest("[data-cl],[data-g],[data-h],[data-y],[data-ok],[data-no],[data-k]");if(!b)return;const D=b.dataset;
+  if(D.go){if(go){go=false;render()}}else if(D.h){st.h=D.h;go=false;pend=null;save();render()}else if(D.g){st.g=D.g;go=false;pend=null;save();render()}else if(D.ok){const k=pend;pend=null;toggle(k)}else if(D.no){pend=null;render()}else if(D.cl){go=false;yo=false;render()}else if(D.y){yo=false;yr=+D.y;mo=now.getFullYear()==yr?now.getMonth():0;render()}else if(b.classList.contains("c")){const [m,d]=D.k.split("-").map(Number);if(HM()[D.k]&&shift(st.g,yr,m,d)!="I"){pend=D.k;render()}}else toggle(D.k)});
 const step=d=>{let y=yr,m=mo+d;if(m<0){y--;m=11}if(m>11){y++;m=0}if(!HY[y])return;yr=y;mo=m;pend=null;render();document.getElementById("cal").animate([{transform:`translateX(${d*40}px)`,opacity:0},{transform:"none",opacity:1}],{duration:220})};
 let sw0=null,swAt=0;const calEl=document.getElementById("cal");
 calEl.addEventListener("pointerdown",e=>{sw0={x:e.clientX,y:e.clientY}});
