@@ -2,8 +2,8 @@ Abkmshift
 
 Vardiya takvimini gösteren ve resmi tatile denk gelen günlerde çalışıp çalışmadığını işaretlemeni sağlayan küçük bir uygulama.
 
-16 ekip: A1–A4, B1–B4, C1–C4, D1–D4
-Yıllar: 2026–2032 (vardiyalar 32 günlük döngünün devamı olarak hesaplanır)
+24 ekip: A1–A6, B1–B6, C1–C6, D1–D6
+Yıllar: 2026–2032 (vardiyalar 48 günlük döngünün devamı olarak hesaplanır)
 Resmi tatiller takvimde kırmızı çerçeveli
 İnternet olmadan da çalışır (ilk açılıştan sonra)
 Hesap, şifre ya da kayıt gerekmez
