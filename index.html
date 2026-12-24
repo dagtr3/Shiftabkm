@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;background:var(--card);border-radius:
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dow{text-align:center;color:var(--mut);font-size:12px;padding:2px 0}
 .c{position:relative;border-radius:6px;min-height:50px;padding:3px 0;text-align:center;border:2px solid transparent;background:var(--card)}
 .c span{display:inline-block;font-size:14px;min-width:24px;border-radius:12px}.c em{display:block;font-style:normal;font-size:10px;margin:2px 3px 0;border-radius:3px;padding:1px 0}
-.c.G em{background:var(--G);color:var(--Gt)}.c.A em{background:var(--A);color:var(--At)}.c.N em{background:var(--N);color:var(--Nt)}
+.c em.ofx{background:rgba(255,59,48,.18);color:#ff453a;font-weight:800;font-size:11px;letter-spacing:.6px;text-transform:uppercase}.c.G em{background:var(--G);color:var(--Gt)}.c.A em{background:var(--A);color:var(--At)}.c.N em{background:var(--N);color:var(--Nt)}
 .c.hol{border-color:var(--hol)}.c.hol span{color:var(--hol);font-weight:700}.c.today{outline:2px solid var(--fg);outline-offset:1px}.c.today span{display:inline-block;min-width:24px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:700}
 .c.w::after{content:"✓";position:absolute;right:3px;top:0;font-size:11px;color:var(--ok);font-weight:700}
 .c.pad{background:none;border:0}
@@ -65,6 +65,7 @@ const FX=[["01-01","Yılbaşı"],["04-23","23 Nisan"],["05-01","1 Mayıs"],["05-
 const HY={2026:H26,2027:H27,2028:FX,2029:FX,2030:FX,2031:FX,2032:FX};
 const okm=(y,m)=>!!HY[y]&&(y>2026||m==11);
 const pad=n=>String(n).padStart(2,"0"),key=(m,d)=>pad(m)+"-"+pad(d);
+const OFF=(y,m,d)=>st.h&&Date.UTC(y,m-1,d)>=SW&&shift(0,y,m,d)=="I"?"<em class=\"ofx\">off</em>":"";
 const shift=(g,y,m,d)=>{const t=Date.UTC(y,m-1,d);if(t<SW||!st.h||!N[st.h])return"I";const o=OV[y+"-"+m+"-"+d];if(o&&o[st.h])return o[st.h];return N[st.h][Math.round((t-SW)/864e5)%48]};
 const now=new Date();const defMo=y=>y==2026?11:(now.getFullYear()==y?now.getMonth():0);let yr=HY[now.getFullYear()]?now.getFullYear():2026,mo=defMo(yr);
 let menu=false,view="m",go=false,pend=null,yo=false,st={h:null,v:3,w:{}};
@@ -102,11 +103,11 @@ function render(){
   document.getElementById("note").textContent="Kırmızı çerçeve resmi tatil. Tatile denk gelen vardiya gününe dokununca “çalıştım” işaretlenir. ₺ her ayın 5’i maaş günü."+(yr>=2028?" Dini bayramlar henüz eklenmedi, sabit milli tatiller var.":"")+(st.h?"":" Önce ☰ menüsünden ekibini seç.");
   const HMp=yy=>HY[yy]?Object.fromEntries(HY[yy]):{};
   const mh=(y,m)=>{if(!okm(y,m))return "PSÇPCCP".split("").map(x=>`<div class="dow">${x}</div>`).join("")+'<div class="c off" style="visibility:hidden"></div>'.repeat(42);const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),pY=m==0?y-1:y,pM=m==0?11:m-1,nY=m==11?y+1:y,nM=m==11?0:m+1,pn=new Date(pY,pM+1,0).getDate(),hm=HMp(y),hmP=HMp(pY),hmN=HMp(nY);
-    const off=(yy,mm,d,hx)=>{const ok=!!HY[yy],s=ok?shift(0,yy,mm+1,d):"I";return `<div class="c off ${s} ${ok&&hx[key(mm+1,d)]?"hol":""}"><span>${d}</span>${s!="I"?`<em>${LAB[s]}</em>`:""}</div>`};
+    const off=(yy,mm,d,hx)=>{const ok=!!HY[yy],s=ok?shift(0,yy,mm+1,d):"I";return `<div class="c off ${s} ${ok&&hx[key(mm+1,d)]?"hol":""}"><span>${d}</span>${s!="I"?`<em>${LAB[s]}</em>`:OFF(yy,mm+1,d)}</div>`};
     const C=[],F=[];
     for(let i=first-1;i>=0;i--){C.push(off(pY,pM,pn-i,hmP));F.push(0)}
     for(let d=1;d<=n;d++){const k=key(m+1,d),s=shift(0,y,m+1,d),w=st.w[y+"|"+st.h+"|"+k];
-      C.push(`<div class="c ${s} ${hm[k]?"hol":""} ${d==5?"pay":""} ${w?"w":""} ${now.getFullYear()==y&&now.getMonth()==m&&now.getDate()==d?"today":""}" data-k="${k}">%ED%<span>${d}</span>${s!="I"?`<em>${LAB[s]}</em>`:""}</div>`);F.push(1)}
+      C.push(`<div class="c ${s} ${hm[k]?"hol":""} ${d==5?"pay":""} ${w?"w":""} ${now.getFullYear()==y&&now.getMonth()==m&&now.getDate()==d?"today":""}" data-k="${k}">%ED%<span>${d}</span>${s!="I"?`<em>${LAB[s]}</em>`:OFF(y,m+1,d)}</div>`);F.push(1)}
     for(let d=1;d<=42-first-n;d++){C.push(off(nY,nM,d,hmN));F.push(0)}
     let h="PSÇPCCP".split("").map(x=>`<div class="dow">${x}</div>`).join("");
     C.forEach((c,i)=>{let e="";if(F[i]){const t=i>=7&&!F[i-7],bt=i<35&&!F[i+7],l=i%7>0&&!F[i-1],r=i%7<6&&!F[i+1];if(t||bt||l||r)e=`<i class="ed${t?" t":""}${bt?" b":""}${l?" l":""}${r?" r":""}"></i>`}h+=c.replace("%ED%",e)});
