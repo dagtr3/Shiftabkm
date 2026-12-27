@@ -2,6 +2,12 @@
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#777;--line:#e4e4e8;--card:#f4f4f7;--G:#e9eaf3;--Gt:#222;--A:#6a6fc4;--At:#fff;--N:#1c1f6b;--Nt:#fff;--hol:#d9483b;--ok:#2e9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#f2f2f2;--mut:#8a8a92;--line:#2a2a30;--card:#1c1c20;--G:#e9eaf3;--Gt:#222}}
+:root[data-t=koyu]{--bg:#000;--fg:#f2f2f2;--mut:#8a8a92;--line:#2a2a30;--card:#1c1c20;--G:#e9eaf3;--Gt:#222;--A:#6a6fc4;--N:#1c1f6b}
+:root[data-t=acik]{--bg:#fff;--fg:#111;--mut:#777;--line:#e4e4e8;--card:#f4f4f7;--G:#e9eaf3;--Gt:#222;--A:#6a6fc4;--N:#1c1f6b}
+:root[data-t=okyanus]{--bg:#06141f;--fg:#e6f4fb;--mut:#7fa3b8;--line:#16384d;--card:#0e2635;--G:#d7eefa;--Gt:#0b2a3c;--A:#1f9ad6;--N:#0b4f7a}
+:root[data-t=orman]{--bg:#07140d;--fg:#e9f5ec;--mut:#86a893;--line:#1c3a28;--card:#0f2417;--G:#dcf2e3;--Gt:#0c2a18;--A:#2fa862;--N:#14653a;--ok:#5bd68b}
+:root[data-t=gunes]{--bg:#fff6ec;--fg:#2b1810;--mut:#9a7a68;--line:#f0d9c6;--card:#ffe9d6;--G:#fbe0c8;--Gt:#4a2412;--A:#e8662d;--N:#8a2d1a;--hol:#c4262e}
+.th{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.th button{background:var(--bg);padding:8px 0 6px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:5px}.th button.on{outline:2px solid var(--A);font-weight:600}.th i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:block}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,-apple-system,sans-serif;padding:16px;max-width:480px;margin:auto}
 h1{font-size:24px;margin:0 0 12px}h2{font-size:17px;margin:22px 0 8px}
 .grp{margin-bottom:10px}.ysel{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.grp .ysel{width:100%;padding:11px 0;font-size:16px;font-weight:600}.bar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px;background:var(--card);border-radius:10px;font-size:14px}.bar span{flex:1}.bar button{padding:8px 14px;background:var(--line)}.bar button.ok{background:var(--ok);color:#fff}
@@ -34,7 +40,7 @@ button{font:inherit;color:inherit;border:0;background:var(--card);border-radius:
 .payc b{color:var(--ok);font-size:16px}.payc span{color:var(--mut);font-size:13px}
 .c.pay{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
 .c.pay::before{left:2px;top:2px;font-size:10px;font-weight:700;background:var(--ok);color:#fff;border-radius:4px;padding:0 3px;line-height:14px;opacity:1}.ghd{font-size:12px;color:var(--mut);margin:10px 0 4px 4px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top h1{margin:0}
-.burger{width:44px;height:44px;font-size:24px;border-radius:12px;padding:0}.burger.on{background:var(--A);color:#fff}
+.tb{display:flex;gap:8px}.tw{position:relative}.burger.tbtn{width:auto;padding:0 14px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}.tbtn span{font-size:20px}body>.top{z-index:10!important}#tpop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.35)}#tpop button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;background:none;text-align:left;font-size:15px;border-radius:10px}#tpop button.on{background:color-mix(in srgb,var(--A) 24%,transparent);font-weight:600}#tpop i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:block;flex:none}#tpop b{margin-left:auto;color:var(--A)}body>#toast{position:fixed!important;width:max-content;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}#toast.on{opacity:.92}.burger{width:44px;height:44px;font-size:24px;border-radius:12px;padding:0}.burger.on{background:var(--A);color:#fff}
 .menu{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}.menu h3{font-size:13px;color:var(--mut);margin:0 0 6px 2px;font-weight:600}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.seg button{background:var(--bg);padding:10px 0}.seg button.on{background:var(--A);color:#fff;font-weight:600}
 .menu .sl,.menu .pick .sl{background:var(--bg)}
@@ -47,7 +53,7 @@ body>*:not(#wm){position:relative;z-index:1}
 .leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0}.leg span{display:flex;align-items:center;gap:4px}.leg s{display:inline-block;width:14px;height:10px;border-radius:2px}
 #cal{overflow:hidden;user-select:none;-webkit-user-select:none}.trk{display:flex;flex-direction:column;width:100%;transform:translateY(-33.3333%)}.pn{width:100%;flex:none;padding-bottom:3px}#cal{touch-action:none}.c.off{opacity:.36;pointer-events:none}.ed{position:absolute;inset:-2px;border:0 solid #f0a020;border-radius:6px;pointer-events:none}.ed.t{border-top-width:3px}.ed.b{border-bottom-width:3px}.ed.l{border-left-width:3px}.ed.r{border-right-width:3px}.payc{display:inline-flex;align-items:center;gap:4px;border-left:0;border-radius:999px;padding:5px 12px;margin:0;font-size:13px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.payc b{font-size:14px;color:var(--ok)}.payc span{color:var(--ok);font-size:13px;opacity:.9}.ghd2{font-size:13px;font-weight:600;margin:12px 0 2px 4px}</style></head><body>
 <div id="wm"></div>
-<div class="top"><h1>Vardiya ve tatil</h1><button class="burger" data-mn="1" aria-label="Menü">☰</button></div>
+<div class="top"><h1>Vardiya ve tatil</h1><div class="tb"><div class="tw"><button class="burger tbtn" data-tc="1" aria-label="Temalar"><span>◐</span> Tema</button><div id="tpop"></div></div><button class="burger" data-mn="1" aria-label="Menü">☰</button></div></div><div id="toast"></div>
 <div class="menu" id="menu" style="display:none"><h3>Görünüm</h3><div class="seg" id="seg"></div><h3>Ekip</h3><div class="pick" id="grp"></div><h3>Yıl</h3><div class="pick" id="yr"></div></div>
 <div class="nav"><strong id="mt"></strong><div class="payc" id="pay"></div></div>
 <div id="cal"></div><div id="ycal" style="display:none"></div><div id="pend"></div>
@@ -68,8 +74,10 @@ const pad=n=>String(n).padStart(2,"0"),key=(m,d)=>pad(m)+"-"+pad(d);
 const OFF=(y,m,d)=>st.h&&Date.UTC(y,m-1,d)>=SW&&shift(0,y,m,d)=="I"?"<em class=\"ofx\">off</em>":"";
 const shift=(g,y,m,d)=>{const t=Date.UTC(y,m-1,d);if(t<SW||!st.h||!N[st.h])return"I";const o=OV[y+"-"+m+"-"+d];if(o&&o[st.h])return o[st.h];return N[st.h][Math.round((t-SW)/864e5)%48]};
 const now=new Date();const defMo=y=>y==2026?11:(now.getFullYear()==y?now.getMonth():0);let yr=HY[now.getFullYear()]?now.getFullYear():2026,mo=defMo(yr);
-let menu=false,view="m",go=false,pend=null,yo=false,st={h:null,v:3,w:{}};
-try{const x=JSON.parse(localStorage.getItem("vardiya26")||"null");if(x){st={h:(N[x.h]&&(x.s=="n"||x.v>=3))?x.h:null,v:3,w:(x.v>=2&&x.w)?x.w:{}}}}catch(e){}
+const TH={koyu:["Koyu","#000","#6a6fc4"],acik:["Açık","#fff","#6a6fc4"],okyanus:["Okyanus","#06141f","#1f9ad6"],orman:["Orman","#07140d","#2fa862"],gunes:["Gün batımı","#fff6ec","#e8662d"]};
+let tp=false,menu=false,view="m",go=false,pend=null,yo=false,st={h:null,v:3,w:{}};
+try{const x=JSON.parse(localStorage.getItem("vardiya26")||"null");if(x){st={h:(N[x.h]&&(x.s=="n"||x.v>=3))?x.h:null,v:3,t:TH[x.t]?x.t:null,w:(x.v>=2&&x.w)?x.w:{}}}}catch(e){}
+const applyT=()=>{const r=document.documentElement;st.t&&TH[st.t]?r.setAttribute("data-t",st.t):r.removeAttribute("data-t")};applyT();
 const save=()=>{try{localStorage.setItem("vardiya26",JSON.stringify(st))}catch(e){}};
 const wid=k=>yr+"|"+st.h+"|"+k,wk=k=>st.w[wid(k)],HM=()=>Object.fromEntries(HY[yr]);
 function render(){
@@ -86,6 +94,7 @@ function render(){
   document.getElementById("mt").textContent=view=="y"?String(yr):AY[mo]+" "+yr;
   document.getElementById("menu").style.display=menu?"block":"none";
   document.querySelector(".burger").classList.toggle("on",menu);
+  {const tpe=document.getElementById("tpop"),cur=st.t||(matchMedia("(prefers-color-scheme:dark)").matches?"koyu":"acik");tpe.style.display=tp?"block":"none";document.querySelector("[data-tc]").classList.toggle("on",tp);tpe.innerHTML=Object.keys(TH).map(k=>`<button data-th="${k}" class="${cur==k?"on":""}"><i style="background:linear-gradient(135deg,${TH[k][1]} 50%,${TH[k][2]} 50%)"></i>${TH[k][0]}${cur==k?"<b>✓</b>":""}</button>`).join("")}
   document.getElementById("seg").innerHTML=`<button class="${view=="m"?"on":""}" data-v="m">Ay</button><button class="${view=="y"?"on":""}" data-v="y">Tüm yıl</button>`;
   document.getElementById("wm").textContent=st.h?HL(st.h):"";
   document.getElementById("cal").style.display=view=="m"?"":"none";
@@ -121,8 +130,8 @@ function render(){
   document.getElementById("sm").textContent=`Tatilde çalıştım: ${w} / ${tot}`;
 }
 function toggle(k){const [m,d]=k.split("-").map(Number);if(shift(0,yr,m,d)=="I"||!HM()[k])return;const id=wid(k);st.w[id]?delete st.w[id]:st.w[id]=1;save();render()}
-document.addEventListener("click",e=>{if(skip){skip=false;return}if(Date.now()-swAt<400)return;const b=e.target.closest("[data-mn],[data-v],[data-mm],[data-cl],[data-g],[data-h],[data-y],[data-ok],[data-no],[data-k]");if(!b)return;const D=b.dataset;
-  if(D.mn){menu=!menu;go=false;render()}else if(D.v){view=D.v;menu=false;render()}else if(D.mm!==undefined){mo=+D.mm;view="m";render()}else if(D.go){if(go){go=false;render()}}else if(D.h){st.h=D.h;go=false;pend=null;save();render()}else if(D.ok){const k=pend;pend=null;toggle(k)}else if(D.no){pend=null;render()}else if(D.cl){go=false;yo=false;render()}else if(D.y){yo=false;yr=+D.y;mo=defMo(yr);render()}else if(b.classList.contains("c")){const [m,d]=D.k.split("-").map(Number);if(HM()[D.k]&&shift(0,yr,m,d)!="I"){pend=D.k;render()}}else toggle(D.k)});
+document.addEventListener("click",e=>{if(skip){skip=false;return}if(Date.now()-swAt<400)return;if(tp&&!e.target.closest("#tpop")&&!e.target.closest("[data-tc]")){tp=false;render()}const b=e.target.closest("[data-mn],[data-tc],[data-th],[data-v],[data-mm],[data-cl],[data-g],[data-h],[data-y],[data-ok],[data-no],[data-k]");if(!b)return;const D=b.dataset;
+  if(D.mn){menu=!menu;go=false;render()}else if(D.v){view=D.v;menu=false;render()}else if(D.mm!==undefined){mo=+D.mm;view="m";render()}else if(D.go){if(go){go=false;render()}}else if(D.tc){tp=!tp;render()}else if(D.th){st.t=D.th;tp=false;save();applyT();render()}else if(D.h){st.h=D.h;go=false;pend=null;save();render()}else if(D.ok){const k=pend;pend=null;toggle(k)}else if(D.no){pend=null;render()}else if(D.cl){go=false;yo=false;render()}else if(D.y){yo=false;yr=+D.y;mo=defMo(yr);render()}else if(b.classList.contains("c")){const [m,d]=D.k.split("-").map(Number);if(HM()[D.k]&&shift(0,yr,m,d)!="I"){pend=D.k;render()}}else toggle(D.k)});
 const step=d=>{let y=yr,m=mo+d;if(m<0){y--;m=11}if(m>11){y++;m=0}if(!okm(y,m))return;yr=y;mo=m;pend=null;render()};
 const has=d=>{let y=yr,m=mo+d;if(m<0){y--;m=11}if(m>11){y++;m=0}return okm(y,m)};
 let sw0=null,swAt=0;const calEl=document.getElementById("cal");
